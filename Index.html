@@ -1,902 +1,392 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Poliana Moretto 💖</title>
-    <style>
-        /* =========================================================
-           1. VARIÁVEIS, RESET E FUNDO ROMÂNTICO (100% OFFLINE)
-           ========================================================= */
-        :root {
-            --bg-1: #fff1f2;
-            --bg-2: #fce7f3;
-            --bg-3: #f3e8ff;
-            --wine: #581c36;
-            --rose-deep: #be123c;
-            --rose-main: #e11d48;
-            --rose-soft: #fb7185;
-            --gold: #d4af37;
-            --text-dark: #4a152b;
-            --text-muted: #7a3e56;
-            --glass-bg: rgba(255, 255, 255, 0.86);
-            --glass-border: rgba(255, 255, 255, 0.92);
-            --shadow-main: 0 24px 60px rgba(88, 28, 54, 0.14);
-            --shadow-polaroid: 0 14px 32px rgba(88, 28, 54, 0.16);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Poliana Moretto 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #2a0a18 0%, #12040a 55%, #070104 100%);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #fff;
+      overflow: hidden;
+      padding: 16px;
+    }
 
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-            background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
-            background-attachment: fixed;
-            color: var(--text-dark);
-            min-height: 100vh;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px 14px;
-            overflow-x: hidden;
-            position: relative;
-        }
+    /* Corações flutuando ao fundo */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
 
-        /* =========================================================
-           2. CORAÇÕES FLUTUANDO NO FUNDO
-           ========================================================= */
-        .floating-hearts-bg {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
 
-        .bg-heart {
-            position: absolute;
-            bottom: -40px;
-            opacity: 0;
-            animation: floatUp linear infinite;
-            user-select: none;
-        }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-110vh) scale(1.2) rotate(25deg); opacity: 0; }
+    }
 
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(0.7) rotate(0deg);
-                opacity: 0;
-            }
-            15% { opacity: 0.45; }
-            85% { opacity: 0.3; }
-            100% {
-                transform: translateY(-112vh) scale(1.15) rotate(24deg);
-                opacity: 0;
-            }
-        }
+    /* Container das telas */
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      z-index: 10;
+      animation: fadeIn 0.6s ease forwards;
+    }
 
-        /* Canvas para a explosão de corações e confetes */
-        #celebration-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 999;
-        }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
 
-        /* =========================================================
-           3. CARTÃO CENTRAL GLASSMORPHISM E TRANSIÇÕES DE ETAPA
-           ========================================================= */
-        .app-shell {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 720px;
-            margin: auto;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-        /* Indicador discreto de progresso */
-        .progress-dots {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
+    /* Card principal */
+    .card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 117, 151, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 64, 112, 0.15);
+    }
 
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 999px;
-            background: rgba(190, 18, 60, 0.2);
-            transition: all 0.35s ease;
-        }
+    /* Tela 1: Envelope */
+    .envelope-icon {
+      font-size: 84px;
+      cursor: pointer;
+      display: inline-block;
+      animation: pulse 1.8s infinite;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 0 18px rgba(255, 77, 121, 0.6));
+      user-select: none;
+    }
 
-        .dot.active {
-            width: 28px;
-            background: linear-gradient(90deg, var(--rose-soft), var(--rose-main));
-            box-shadow: 0 2px 10px rgba(225, 29, 72, 0.35);
-        }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
 
-        .step-card {
-            display: none;
-            background: var(--glass-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--glass-border);
-            border-radius: 30px;
-            padding: 38px 26px;
-            box-shadow: var(--shadow-main);
-            text-align: center;
-            width: 100%;
-        }
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+      color: #ffccd8;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
 
-        .step-card.active {
-            display: block;
-            animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+    .subtitle {
+      font-size: 0.98rem;
+      color: #f3d5de;
+      opacity: 0.9;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
 
-        @keyframes cardReveal {
-            0% {
-                opacity: 0;
-                transform: translateY(20px) scale(0.96);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
+    /* Tela 2: Carta */
+    .letter-text {
+      text-align: left;
+      font-size: 1.02rem;
+      line-height: 1.68;
+      color: #ffeaf0;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 6px;
+      margin-bottom: 24px;
+    }
 
-        @keyframes gentleBounce {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-7px) scale(1.04); }
-        }
+    .letter-text p {
+      margin-bottom: 14px;
+    }
 
-        @keyframes pulseGlow {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 12px 26px rgba(225, 29, 72, 0.35);
-            }
-            50% {
-                transform: scale(1.05);
-                box-shadow: 0 16px 34px rgba(225, 29, 72, 0.5);
-            }
-        }
+    .letter-text::-webkit-scrollbar {
+      width: 5px;
+    }
 
-        /* =========================================================
-           4. ETAPA 1: A CAIXINHA / ENVELOPE INICIAL
-           ========================================================= */
-        .badge {
-            display: inline-block;
-            padding: 6px 16px;
-            border-radius: 999px;
-            background: rgba(255, 241, 242, 0.9);
-            border: 1px solid rgba(225, 29, 72, 0.2);
-            color: var(--rose-deep);
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
+    .letter-text::-webkit-scrollbar-thumb {
+      background: rgba(255, 117, 151, 0.45);
+      border-radius: 10px;
+    }
 
-        .gift-box-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 10px auto 18px;
-            padding: 16px;
-            border-radius: 24px;
-            transition: transform 0.25s ease;
-        }
+    .highlight {
+      color: #ff8fa8;
+      font-weight: 600;
+    }
 
-        .gift-box-btn:hover {
-            transform: scale(1.06);
-        }
+    /* Botões */
+    .btn {
+      background: linear-gradient(135deg, #ff3e6c, #ff6b8b);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 62, 108, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
 
-        .gift-emoji {
-            font-size: 5.5rem;
-            line-height: 1;
-            filter: drop-shadow(0 12px 20px rgba(190, 18, 60, 0.22));
-            animation: gentleBounce 2.2s ease-in-out infinite;
-        }
+    .btn:active {
+      transform: scale(0.95);
+    }
 
-        .serif-title {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: clamp(1.65rem, 4.5vw, 2.35rem);
-            color: var(--wine);
-            line-height: 1.25;
-            margin-bottom: 12px;
-        }
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 26px;
+      min-height: 60px;
+      position: relative;
+      width: 100%;
+    }
 
-        .subtitle {
-            font-size: 1rem;
-            color: var(--text-muted);
-            max-width: 440px;
-            margin: 0 auto 28px;
-            line-height: 1.6;
-        }
+    #btnYes {
+      background: linear-gradient(135deg, #ff2a6d, #ff6584);
+      padding: 15px 38px;
+      font-size: 1.15rem;
+      z-index: 2;
+    }
 
-        /* Botão principal padrão */
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 15px 34px;
-            border-radius: 999px;
-            border: none;
-            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 60%, #be123c 100%);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 1.06rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 12px 26px rgba(225, 29, 72, 0.34);
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
-            touch-action: manipulation;
-        }
+    #btnNo {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffdce5;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: none;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      transition: left 0.18s ease, top 0.18s ease;
+      z-index: 20;
+    }
 
-        .btn-primary:hover {
-            transform: translateY(-2px) scale(1.04);
-            box-shadow: 0 16px 32px rgba(225, 29, 72, 0.44);
-        }
+    /* Tela de celebração */
+    .celebration-icon {
+      font-size: 80px;
+      margin-bottom: 14px;
+      animation: bounce 0.9s infinite alternate;
+    }
 
-        .btn-primary:active {
-            transform: scale(0.97);
-        }
+    @keyframes bounce {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-12px) scale(1.08); }
+    }
 
-        /* =========================================================
-           5. ETAPA 2: A CARTINHA / DECLARAÇÃO
-           ========================================================= */
-        .letter-paper {
-            background: rgba(255, 250, 251, 0.94);
-            border: 1px solid rgba(225, 29, 72, 0.14);
-            border-radius: 22px;
-            padding: 26px 22px;
-            margin: 18px 0 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            text-align: center;
-            font-size: clamp(0.98rem, 2.4vw, 1.08rem);
-            line-height: 1.78;
-            color: var(--text-dark);
-        }
-
-        .letter-divider {
-            width: 56px;
-            height: 2px;
-            margin: 2px auto;
-            background: linear-gradient(90deg, transparent, var(--rose-soft), transparent);
-        }
-
-        /* =========================================================
-           6. ETAPA 3: FOTOS ESTILO POLAROID
-           ========================================================= */
-        .polaroid-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-            justify-items: center;
-            margin: 18px 0 30px;
-        }
-
-        .polaroid {
-            background: #ffffff;
-            padding: 12px 12px 20px;
-            border-radius: 14px;
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            box-shadow: var(--shadow-polaroid);
-            width: 100%;
-            max-width: 270px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .polaroid-1 { transform: rotate(-2deg); }
-        .polaroid-2 { transform: rotate(2deg); }
-
-        .polaroid:hover {
-            transform: rotate(0deg) scale(1.03);
-            box-shadow: 0 20px 38px rgba(88, 28, 54, 0.22);
-            z-index: 4;
-        }
-
-        .photo-frame {
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            border-radius: 8px;
-            overflow: hidden;
-            background: linear-gradient(145deg, #fff1f2 0%, #fce7f3 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .photo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-        }
-
-        .photo-fallback {
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            gap: 8px;
-            text-align: center;
-        }
-
-        .photo-fallback.active {
-            display: flex;
-        }
-
-        .polaroid-caption {
-            font-family: 'Brush Script MT', 'Segoe Script', Georgia, cursive;
-            font-size: 1.38rem;
-            color: var(--wine);
-            margin-top: 12px;
-            line-height: 1.25;
-        }
-
-        .btn-upload {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            margin-top: 10px;
-            padding: 7px 14px;
-            border-radius: 999px;
-            background: #fff1f2;
-            color: var(--rose-deep);
-            border: 1px solid rgba(225, 29, 72, 0.24);
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .btn-upload:hover {
-            background: #ffe4e6;
-        }
-
-        .hidden-file {
-            display: none;
-        }
-
-        /* =========================================================
-           7. ETAPA 4: O PEDIDO FINAL E COMEMORAÇÃO
-           ========================================================= */
-        .proposal-question {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: clamp(1.75rem, 4.8vw, 2.5rem);
-            color: var(--wine);
-            line-height: 1.28;
-            margin: 10px 0 30px;
-        }
-
-        .proposal-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            min-height: 70px;
-            position: relative;
-        }
-
-        .btn-yes {
-            padding: 16px 42px;
-            border-radius: 999px;
-            border: none;
-            background: linear-gradient(135deg, #f43f5e 0%, #e11d48 55%, #be123c 100%);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 1.24rem;
-            font-weight: 700;
-            cursor: pointer;
-            animation: pulseGlow 2.1s ease-in-out infinite;
-            z-index: 10;
-            touch-action: manipulation;
-        }
-
-        .btn-no {
-            padding: 14px 30px;
-            border-radius: 999px;
-            border: 1px solid rgba(88, 28, 54, 0.22);
-            background: #fff1f2;
-            color: var(--wine);
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 6px 16px rgba(88, 28, 54, 0.08);
-            transition: left 0.14s ease-out, top 0.14s ease-out;
-            user-select: none;
-            touch-action: manipulation;
-            white-space: nowrap;
-            z-index: 60;
-        }
-
-        .proposal-hint {
-            margin-top: 24px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-style: italic;
-        }
-
-        .celebration-area {
-            display: none;
-            animation: cardReveal 0.55s ease forwards;
-        }
-
-        .celebration-area.visible {
-            display: block;
-        }
-
-        .celebration-emoji {
-            font-size: 3.4rem;
-            margin-bottom: 10px;
-        }
-
-        .celebration-title {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: clamp(1.65rem, 4.4vw, 2.3rem);
-            color: var(--rose-deep);
-            margin-bottom: 14px;
-        }
-
-        .celebration-text {
-            font-size: clamp(1.02rem, 2.5vw, 1.18rem);
-            color: var(--text-dark);
-            line-height: 1.75;
-            max-width: 500px;
-            margin: 0 auto 24px;
-        }
-
-        .btn-confetti {
-            padding: 11px 22px;
-            border-radius: 999px;
-            border: 1px solid rgba(225, 29, 72, 0.24);
-            background: #fff1f2;
-            color: var(--rose-deep);
-            font-family: inherit;
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-confetti:hover {
-            background: #ffe4e6;
-        }
-
-        /* =========================================================
-           8. RESPONSIVO PARA CELULAR
-           ========================================================= */
-        @media (max-width: 600px) {
-            .step-card {
-                padding: 30px 18px;
-                border-radius: 24px;
-            }
-
-            .polaroid-grid {
-                grid-template-columns: 1fr;
-                gap: 22px;
-            }
-
-            .polaroid-1 { transform: rotate(-1deg); }
-            .polaroid-2 { transform: rotate(1deg); }
-
-            .letter-paper {
-                padding: 20px 16px;
-            }
-        }
-    </style>
+    /* Canvas de explosão de corações e confetes */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
 </head>
 <body>
-    <!-- Corações flutuando ao fundo -->
-    <div id="floating-hearts-bg" class="floating-hearts-bg" aria-hidden="true"></div>
 
-    <!-- Canvas de explosão de corações e confetes -->
-    <canvas id="celebration-canvas"></canvas>
+  <div class="bg-hearts" id="bgHearts"></div>
+  <canvas id="confettiCanvas"></canvas>
 
-    <main class="app-shell">
-        <!-- Indicador das etapas -->
-        <div class="progress-dots" aria-hidden="true">
-            <span class="dot active" id="dot-1"></span>
-            <span class="dot" id="dot-2"></span>
-            <span class="dot" id="dot-3"></span>
-            <span class="dot" id="dot-4"></span>
-        </div>
+  <!-- ETAPA 1: CAIXINHA / ENVELOPE -->
+  <div class="screen active" id="screen1">
+    <div class="card">
+      <div class="envelope-icon" onclick="goToScreen(2)">💌</div>
+      <h1>Tenho uma surpresa pra você...</h1>
+      <p class="subtitle">Toque no envelope ou no botão abaixo para abrir com carinho.</p>
+      <button class="btn" onclick="goToScreen(2)">Abrir carta 💖</button>
+    </div>
+  </div>
 
-        <!-- =====================================================
-             ETAPA 1: A CAIXINHA INICIAL
-             ===================================================== -->
-        <section id="step-1" class="step-card active">
-            <div class="badge">Feito com muito carinho ✨</div>
-            <br>
-            <button type="button" class="gift-box-btn" onclick="irParaEtapa(2)" aria-label="Abrir surpresa">
-                <span class="gift-emoji">💌</span>
-            </button>
-            <h1 class="serif-title">Tenho uma surpresa pra você...</h1>
-            <p class="subtitle">
-                Toque na cartinha ou no botão abaixo para abrir uma coisinha especial que eu preparei só pra você.
-            </p>
-            <button type="button" class="btn-primary" onclick="irParaEtapa(2)">
-                Abrir 💖
-            </button>
-        </section>
+  <!-- ETAPA 2: A DECLARAÇÃO -->
+  <div class="screen" id="screen2">
+    <div class="card">
+      <h1>Pra você, Poliana 🌹</h1>
+      <div class="letter-text">
+        <p>Mesmo que a gente não tenha tanto tempo assim se conhecendo, eu precisava te dizer o quanto eu <span class="highlight">senti uma conexão real com você</span>.</p>
+        <p>Você faz parte do meu dia a dia agora. Eu acordo pensando em você, quero mandar bom dia primeiro, e vou dormir com você nos meus pensamentos.</p>
+        <p>Confesso: fico a cada cinco em cinco minutinhos olhando o celular só esperando receber uma notificação sua... porque conversar com você virou, sem dúvida, <span class="highlight">a melhor parte do meu dia</span>.</p>
+        <p>Tudo fica mais leve, mais bonito e mais feliz quando eu estou falando com você. Não quero só te conhecer de passagem, quero construir memórias incríveis ao seu lado.</p>
+      </div>
+      <button class="btn" onclick="goToScreen(3)">Tem uma última coisinha... ✨</button>
+    </div>
+  </div>
 
-        <!-- =====================================================
-             ETAPA 2: AS FALAS / DECLARAÇÃO
-             ===================================================== -->
-        <section id="step-2" class="step-card">
-            <div class="badge">Uma cartinha pra você 💌</div>
-            <h2 class="serif-title">Preciso te contar uma coisa...</h2>
+  <!-- ETAPA 3: O PEDIDO DE NAMORO -->
+  <div class="screen" id="screen3">
+    <div class="card">
+      <div style="font-size: 56px; margin-bottom: 12px;">💍💖</div>
+      <h1>Senhorita Poliana Moretto,</h1>
+      <p class="subtitle" style="font-size: 1.2rem; color: #fff; font-weight: 600; margin-top: 8px;">
+        você aceita namorar comigo?
+      </p>
 
-            <div class="letter-paper">
-                <p>
-                    Mesmo que a gente não tenha muito tempo se conhecendo ou nada do tipo, eu senti uma conexão muito forte com você.
-                </p>
-                <div class="letter-divider"></div>
-                <p>
-                    Você faz parte do meu dia a dia agora. Eu acordo pensando em você, mando bom dia primeiro, vou dormir pensando em você.
-                </p>
-                <div class="letter-divider"></div>
-                <p>
-                    Fico a cada cinco em cinco minutinhos olhando o celular só pra receber uma notificação sua.
-                </p>
-                <div class="letter-divider"></div>
-                <p>
-                    Você se tornou a melhor parte do meu dia, e eu quero cuidar de você e construir algo lindo ao seu lado.
-                </p>
-            </div>
+      <div class="btn-row">
+        <button class="btn" id="btnYes" onclick="acceptProposal()">SIM! 💖</button>
+        <button class="btn" id="btnNo">Não</button>
+      </div>
+    </div>
+  </div>
 
-            <button type="button" class="btn-primary" onclick="irParaEtapa(3)">
-                Continuar 💕
-            </button>
-        </section>
+  <!-- ETAPA 4: QUANDO ELA APERTAR SIM -->
+  <div class="screen" id="screen4">
+    <div class="card">
+      <div class="celebration-icon">🎆🥰💖</div>
+      <h1>ELA DISSE SIM!</h1>
+      <p class="subtitle" style="font-size: 1.08rem; color: #ffeaf0; margin-top: 10px;">
+        Agora é oficial! Obrigado por fazer parte do meu dia a dia e por ser a melhor parte dele. Prometo cuidar muito bem de você e fazer cada momento valer a pena. ❤️
+      </p>
+      <p style="color: #ff8fa8; font-weight: 700; font-size: 1.15rem;">
+        Eu te gosto demais, Poliana! 💕
+      </p>
+    </div>
+  </div>
 
-        <!-- =====================================================
-             ETAPA 3: AS FOTOS DELA (POLAROID)
-             ===================================================== -->
-        <section id="step-3" class="step-card">
-            <div class="badge">Meus detalhes favoritos 📸</div>
-            <h2 class="serif-title">Não tinha como não me encantar...</h2>
+  <script>
+    // Corações subindo no fundo
+    const bgHearts = document.getElementById('bgHearts');
+    const emojis = ['❤️', '💖', '💕', '💗', '🌹'];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement('span');
+      span.className = 'bg-heart';
+      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.animationDuration = (7 + Math.random() * 7) + 's';
+      span.style.animationDelay = Math.random() * 6 + 's';
+      span.style.fontSize = (14 + Math.random() * 16) + 'px';
+      bgHearts.appendChild(span);
+    }
 
-            <div class="polaroid-grid">
-                <!-- Polaroid 1 -->
-                <figure class="polaroid polaroid-1">
-                    <div class="photo-frame">
-                        <img id="img-foto-1"
-                             src="1000014380.jpg"
-                             alt="Foto 1"
-                             onerror="mostrarFallback(1)">
-                        <div id="fallback-1" class="photo-fallback">
-                            <span style="font-size: 2.2rem;">📷</span>
-                            <span>Toque abaixo para selecionar a foto 1</span>
-                        </div>
-                    </div>
-                    <figcaption class="polaroid-caption">
-                        Esse sorriso e esse coração que ganharam o meu 💗
-                    </figcaption>
-                    <label for="input-foto-1" class="btn-upload">📷 Escolher foto</label>
-                    <input id="input-foto-1" type="file" accept="image/*" class="hidden-file">
-                </figure>
+    // Trocar de tela
+    function goToScreen(num) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen' + num).classList.add('active');
+    }
 
-                <!-- Polaroid 2 -->
-                <figure class="polaroid polaroid-2">
-                    <div class="photo-frame">
-                        <img id="img-foto-2"
-                             src="1000014090.jpg"
-                             alt="Foto 2"
-                             onerror="mostrarFallback(2)">
-                        <div id="fallback-2" class="photo-fallback">
-                            <span style="font-size: 2.2rem;">📷</span>
-                            <span>Toque abaixo para selecionar a foto 2</span>
-                        </div>
-                    </div>
-                    <figcaption class="polaroid-caption">
-                        O olhar mais lindo e hipnotizante que eu já vi ✨
-                    </figcaption>
-                    <label for="input-foto-2" class="btn-upload">📷 Escolher foto</label>
-                    <input id="input-foto-2" type="file" accept="image/*" class="hidden-file">
-                </figure>
-            </div>
+    // Botão "Não" fujão (PC e celular)
+    const btnNo = document.getElementById('btnNo');
+    function moveNoButton(e) {
+      if (e) e.preventDefault();
+      btnNo.style.position = 'fixed';
+      const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+      const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+      const randX = Math.max(16, Math.floor(Math.random() * maxX));
+      const randY = Math.max(16, Math.floor(Math.random() * maxY));
+      btnNo.style.left = randX + 'px';
+      btnNo.style.top = randY + 'px';
+    }
 
-            <button type="button" class="btn-primary" onclick="irParaEtapa(4)">
-                Tem uma última coisinha... 👀
-            </button>
-        </section>
+    btnNo.addEventListener('mouseover', moveNoButton);
+    btnNo.addEventListener('touchstart', moveNoButton, { passive: false });
+    btnNo.addEventListener('click', moveNoButton);
 
-        <!-- =====================================================
-             ETAPA 4: O PEDIDO FINAL
-             ===================================================== -->
-        <section id="step-4" class="step-card">
-            <div id="question-area">
-                <div class="badge">A pergunta mais especial 💖</div>
-                <div style="font-size: 3rem; margin-top: 6px; animation: gentleBounce 2s ease-in-out infinite;">
-                    💍💖
-                </div>
-                <h2 class="proposal-question">
-                    Senhorita Poliana Moretto, você aceita namorar comigo?
-                </h2>
+    // Explosão de corações e confetes ao clicar em SIM
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationRunning = false;
 
-                <div class="proposal-buttons">
-                    <button id="btn-yes" type="button" class="btn-yes">
-                        SIM! 💖
-                    </button>
-                    <button id="btn-no" type="button" class="btn-no">
-                        Não
-                    </button>
-                </div>
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
 
-                <p class="proposal-hint">
-                    (Pode tentar clicar no "Não"... se você conseguir! rs)
-                </p>
-            </div>
+    function spawnExplosion() {
+      const colors = ['#ff2a6d', '#ff6584', '#ffc2d1', '#ffe066', '#ffffff', '#ff8fa8'];
+      const symbols = ['💖', '❤️', '✨', '💕', '🎉'];
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
 
-            <!-- Mensagem de comemoração após clicar em SIM -->
-            <div id="celebration-area" class="celebration-area">
-                <div class="celebration-emoji">🎉💖✨</div>
-                <h2 class="celebration-title">Ebaaa! Agora é oficial! 💖✨</h2>
-                <p class="celebration-text">
-                    Obrigado por aceitar, Poliana! Você me fez a pessoa mais feliz do mundo.
-                </p>
-                <button id="btn-more-confetti" type="button" class="btn-confetti">
-                    Soltar mais confetes! 🎊
-                </button>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        /* =========================================================
-           1. NAVEGAÇÃO ENTRE AS ETAPAS
-           ========================================================= */
-        function irParaEtapa(numero) {
-            for (let i = 1; i <= 4; i++) {
-                const card = document.getElementById('step-' + i);
-                const dot = document.getElementById('dot-' + i);
-                if (card) card.classList.toggle('active', i === numero);
-                if (dot) dot.classList.toggle('active', i === numero);
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        /* =========================================================
-           2. CORAÇÕES FLUTUANDO NO FUNDO
-           ========================================================= */
-        const bgContainer = document.getElementById('floating-hearts-bg');
-        const heartIcons = ['💖', '💕', '❤️', '💗', '🌸', '✨'];
-
-        function criarCoracao() {
-            const el = document.createElement('span');
-            el.className = 'bg-heart';
-            el.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
-            const size = Math.random() * 14 + 14;
-            const duration = Math.random() * 8 + 10;
-            el.style.fontSize = size + 'px';
-            el.style.left = (Math.random() * 100) + 'vw';
-            el.style.animationDuration = duration + 's';
-            bgContainer.appendChild(el);
-            setTimeout(() => el.remove(), duration * 1000);
-        }
-
-        for (let i = 0; i < 14; i++) {
-            setTimeout(criarCoracao, i * 260);
-        }
-        setInterval(criarCoracao, 1300);
-
-        /* =========================================================
-           3. FOTOS COM FALLBACK E SALVAMENTO NO LOCALSTORAGE
-           ========================================================= */
-        function mostrarFallback(num) {
-            const img = document.getElementById('img-foto-' + num);
-            const fallback = document.getElementById('fallback-' + num);
-            // Tenta recuperar imagem salva no localStorage antes de mostrar o fallback
-            try {
-                const salva = localStorage.getItem('pedido_poliana_foto_' + num);
-                if (salva && img) {
-                    img.onerror = null;
-                    img.src = salva;
-                    img.style.display = 'block';
-                    if (fallback) fallback.classList.remove('active');
-                    return;
-                }
-            } catch (e) {}
-
-            if (img) img.style.display = 'none';
-            if (fallback) fallback.classList.add('active');
-        }
-
-        function configurarUpload(num) {
-            const input = document.getElementById('input-foto-' + num);
-            const img = document.getElementById('img-foto-' + num);
-            const fallback = document.getElementById('fallback-' + num);
-            if (!input || !img) return;
-
-            input.addEventListener('change', function (event) {
-                const file = event.target.files && event.target.files[0];
-                if (!file) return;
-
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    const dataUrl = e.target.result;
-                    img.onerror = null;
-                    img.src = dataUrl;
-                    img.style.display = 'block';
-                    if (fallback) fallback.classList.remove('active');
-
-                    // Tenta salvar no localStorage para não sumir ao recarregar
-                    try {
-                        localStorage.setItem('pedido_poliana_foto_' + num, dataUrl);
-                    } catch (err) {}
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        configurarUpload(1);
-        configurarUpload(2);
-
-        /* =========================================================
-           4. BOTÃO "NÃO" FUJÃO (MOBILE E DESKTOP)
-           ========================================================= */
-        const btnNo = document.getElementById('btn-no');
-        const btnYes = document.getElementById('btn-yes');
-        const questionArea = document.getElementById('question-area');
-        const celebrationArea = document.getElementById('celebration-area');
-
-        const frasesNao = [
-            'Ops, errou!',
-            'Tenta de novo rs',
-            'Esse botão não funciona!',
-            'Só vale SIM! 💖',
-            'Quase conseguiu! 😜',
-            'Impossível! 😂'
-        ];
-        let indiceFrase = 0;
-
-        function fugirBotaoNao(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-
-            btnNo.textContent = frasesNao[indiceFrase % frasesNao.length];
-            indiceFrase++;
-
-            btnNo.style.position = 'fixed';
-            const margem = 18;
-            const w = btnNo.offsetWidth || 160;
-            const h = btnNo.offsetHeight || 48;
-
-            const maxX = Math.max(margem, window.innerWidth - w - margem);
-            const maxY = Math.max(margem, window.innerHeight - h - margem);
-
-            const novoX = Math.floor(Math.random() * (maxX - margem + 1)) + margem;
-            const novoY = Math.floor(Math.random() * (maxY - margem + 1)) + margem;
-
-            btnNo.style.left = novoX + 'px';
-            btnNo.style.top = novoY + 'px';
-        }
-
-        btnNo.addEventListener('mouseover', fugirBotaoNao);
-        btnNo.addEventListener('mouseenter', fugirBotaoNao);
-        btnNo.addEventListener('touchstart', fugirBotaoNao, { passive: false });
-        btnNo.addEventListener('click', fugirBotaoNao);
-
-        /* =========================================================
-           5. EXPLOSÃO DE CORAÇÕES E CONFETES (CANVAS PURO)
-           ========================================================= */
-        const canvas = document.getElementById('celebration-canvas');
-        const ctx = canvas.getContext('2d');
-        let particulas = [];
-        let animId = null;
-
-        function ajustarCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', ajustarCanvas);
-        ajustarCanvas();
-
-        const emojis = ['💖', '💕', '❤️', '✨', '🎉', '💗', '🥰', '🌹'];
-        const cores = ['#e11d48', '#fb7185', '#f472b6', '#c084fc', '#d4af37', '#fef08a'];
-
-        function dispararExplosao(quantidade) {
-            const cx = window.innerWidth / 2;
-            const cy = window.innerHeight / 2;
-
-            for (let i = 0; i < quantidade; i++) {
-                const ehEmoji = Math.random() < 0.45;
-                const angulo = Math.random() * Math.PI * 2;
-                const vel = Math.random() * 12 + 4;
-
-                particulas.push({
-                    x: cx,
-                    y: cy,
-                    vx: Math.cos(angulo) * vel,
-                    vy: Math.sin(angulo) * vel - Math.random() * 4,
-                    gravidade: 0.22 + Math.random() * 0.08,
-                    tamanho: ehEmoji ? Math.random() * 18 + 16 : Math.random() * 9 + 6,
-                    cor: cores[Math.floor(Math.random() * cores.length)],
-                    emoji: ehEmoji ? emojis[Math.floor(Math.random() * emojis.length)] : null,
-                    rot: Math.random() * Math.PI * 2,
-                    vRot: (Math.random() - 0.5) * 0.2,
-                    opacidade: 1
-                });
-            }
-
-            if (!animId) animar();
-        }
-
-        function animar() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particulas = particulas.filter(p => p.opacidade > 0.02);
-
-            for (const p of particulas) {
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += p.gravidade;
-                p.vx *= 0.99;
-                p.rot += p.vRot;
-                p.opacidade -= 0.008;
-
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, p.opacidade);
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.rot);
-
-                if (p.emoji) {
-                    ctx.font = p.tamanho + 'px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(p.emoji, 0, 0);
-                } else {
-                    ctx.fillStyle = p.cor;
-                    ctx.fillRect(-p.tamanho / 2, -p.tamanho / 2, p.tamanho, p.tamanho * 0.6);
-                }
-                ctx.restore();
-            }
-
-            if (particulas.length > 0) {
-                animId = requestAnimationFrame(animar);
-            } else {
-                animId = null;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-        }
-
-        btnYes.addEventListener('click', function () {
-            btnNo.style.display = 'none';
-            questionArea.style.display = 'none';
-            celebrationArea.classList.add('visible');
-
-            dispararExplosao(160);
-            setTimeout(() => dispararExplosao(100), 420);
-            setTimeout(() => dispararExplosao(90), 950);
+      for (let i = 0; i < 120; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 10;
+        particles.push({
+          x: centerX,
+          y: centerY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: 8 + Math.random() * 12,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          symbol: Math.random() > 0.55 ? symbols[Math.floor(Math.random() * symbols.length)] : null,
+          alpha: 1,
+          gravity: 0.16,
+          decay: 0.01 + Math.random() * 0.012
         });
+      }
+    }
 
-        document.getElementById('btn-more-confetti').addEventListener('click', function () {
-            dispararExplosao(120);
-        });
-    </script>
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(index, 1);
+        } else {
+          ctx.globalAlpha = p.alpha;
+          if (p.symbol) {
+            ctx.font = p.size + 'px Arial';
+            ctx.fillText(p.symbol, p.x, p.y);
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      });
+      ctx.globalAlpha = 1;
+      if (particles.length > 0) {
+        requestAnimationFrame(animateParticles);
+      } else {
+        animationRunning = false;
+      }
+    }
+
+    function acceptProposal() {
+      btnNo.style.display = 'none';
+      goToScreen(4);
+      spawnExplosion();
+      setTimeout(spawnExplosion, 450);
+      setTimeout(spawnExplosion, 950);
+      if (!animationRunning) {
+        animationRunning = true;
+        animateParticles();
+      }
+    }
+  </script>
 </body>
 </html>
